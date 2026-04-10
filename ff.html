@@ -1,0 +1,1912 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="A³D — Smart Student Peer-to-Peer & Management Platform. Connect, collaborate, and manage academic life in one place."
+    />
+    <meta
+      name="keywords"
+      content="student platform, peer learning, student management, collaboration, mentorship, attendance, academic records"
+    />
+    <meta name="author" content="A³D Inc." />
+    <title>A³D | Student Peer-to-Peer &amp; Management Platform</title>
+
+    <!-- Favicon -->
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'>\n<text y='.9em' font-size='90'>🎓</text>\n</svg>"
+    />
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Font Awesome -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+    />
+
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <!-- Preloader -->
+    <div id="preloader">
+      <div class="loader">
+        <div class="loader-ring">\n</div>
+        <div class="loader-text">A³D</div>
+      </div>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="navbar" id="navbar">
+      <div class="nav-container">
+        <a href="#" class="nav-logo">
+          <i class="fas fa-graduation-cap">\n</i>
+          <span>A&sup3;<strong>D</strong>\n</span>
+        </a>
+
+        <div class="nav-menu" id="navMenu">
+          <a href="#home" class="nav-link active">Home</a>
+          <a href="#how-it-works" class="nav-link">How It Works</a>
+          <a href="#features" class="nav-link">Features</a>
+          <a href="#skills" class="nav-link">Connect</a>
+          <a href="#management" class="nav-link">Management</a>
+          <a href="#contact" class="nav-link">Contact</a>
+        </div>
+
+        <div class="nav-actions" id="navActions">
+          <button class="btn btn-ghost" onclick="openModal('loginModal')">
+            Sign In
+          </button>
+          <button class="btn btn-primary" onclick="openModal('registerModal')">
+            Get Started
+          </button>
+        </div>
+
+        <button
+          class="nav-toggle"
+          id="navToggle"
+          aria-label="Toggle navigation"
+        >
+          <span>\n</span>
+          <span>\n</span>
+          <span>\n</span>
+        </button>
+      </div>
+    </nav>
+
+    <!-- Student Dashboard (shown after login) -->
+    <div class="dashboard-panel" id="dashboardPanel" style="display: none">
+      <div class="container">
+        <div class="dashboard-header">
+          <div class="dashboard-welcome">
+            <h2>Welcome back, <span id="dashUserName">Student</span>! 👋</h2>
+            <p id="dashUserMeta">Loading your details...</p>
+          </div>
+          <div class="dashboard-actions">
+            <button
+              class="btn btn-outline btn-sm"
+              onclick="openModal('taskModal')"
+            >
+              \n<i class="fas fa-plus">\n</i> Add Task
+            </button>
+            <button
+              class="btn btn-primary btn-sm"
+              onclick="openSection('management')"
+            >
+              \n<i class="fas fa-chart-bar">\n</i> Full Dashboard
+            </button>
+          </div>
+        </div>
+        <div class="dashboard-cards">
+          <div class="dash-card">
+            <div class="dash-card-icon">
+              \n<i class="fas fa-calendar-check">\n</i>\n
+            </div>
+            <div class="dash-card-info">
+              <span class="dash-card-value" id="dashAttendance">--%</span>
+              <span class="dash-card-label">Attendance</span>
+            </div>
+          </div>
+          <div class="dash-card">
+            <div class="dash-card-icon">\n<i class="fas fa-tasks">\n</i>\n</div>
+            <div class="dash-card-info">
+              <span class="dash-card-value" id="dashTasks">--</span>
+              <span class="dash-card-label">Pending Tasks</span>
+            </div>
+          </div>
+          <div class="dash-card">
+            <div class="dash-card-icon">
+              \n<i class="fas fa-exchange-alt">\n</i>\n
+            </div>
+            <div class="dash-card-info">
+              <span class="dash-card-value" id="dashConnections">--</span>
+              <span class="dash-card-label">Connections</span>
+            </div>
+          </div>
+          <div class="dash-card">
+            <div class="dash-card-icon">\n<i class="fas fa-star">\n</i>\n</div>
+            <div class="dash-card-info">
+              <span class="dash-card-value" id="dashGPA">--</span>
+              <span class="dash-card-label">Current GPA</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+      <div class="hero-bg">
+        <div class="hero-shape shape-1">\n</div>
+        <div class="hero-shape shape-2">\n</div>
+        <div class="hero-shape shape-3">\n</div>
+      </div>
+
+      <div class="container hero-content">
+        <div class="hero-text">
+          <span class="hero-badge">
+            <i class="fas fa-rocket">\n</i>
+            Smart Campus Platform — All-in-One
+          </span>
+          <h1 class="hero-title">
+            Connect. Learn.<br />
+            <span class="gradient-text">Manage Everything.</span>
+          </h1>
+          <p class="hero-description">
+            A³D is a smart digital platform combining
+            <strong>peer-to-peer learning</strong> and
+            <strong>student management</strong> in one system. Connect with
+            peers, share skills, track attendance, manage tasks, and monitor
+            academic records — all in one place.
+          </p>
+          <div class="hero-cta">
+            <button
+              class="btn btn-primary btn-lg"
+              onclick="openModal('registerModal')"
+            >
+              <i class="fas fa-play-circle">\n</i>
+              Join Now — It's Free
+            </button>
+            <button
+              class="btn btn-outline btn-lg"
+              onclick="scrollToSection('how-it-works')"
+            >
+              <i class="fas fa-info-circle">\n</i>
+              Learn More
+            </button>
+          </div>
+          <div class="hero-stats">
+            <div class="stat">
+              <span class="stat-number" data-count="15000">0</span>
+              <span class="stat-label">Active Students</span>
+            </div>
+            <div class="stat">
+              <span class="stat-number" data-count="500">0</span>
+              <span class="stat-label">Colleges</span>
+            </div>
+            <div class="stat">
+              <span class="stat-number" data-count="25000">0</span>
+              <span class="stat-label">Connections Made</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-visual">
+          <div class="hero-card-stack">
+            <div class="floating-card card-1">
+              <div
+                class="fc-avatar"
+                style="
+                  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+                "
+              >
+                \n<i class="fas fa-book">\n</i>\n
+              </div>
+              <div class="fc-content">
+                <h4>Peer Learning</h4>
+                <p>Connect across departments</p>
+                <p>Share skills securely</p>
+              </div>
+              <span class="fc-badge online">Active</span>
+            </div>
+            <div class="floating-card card-2">
+              <div
+                class="fc-avatar"
+                style="
+                  background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+                "
+              >
+                \n<i class="fas fa-tasks">\n</i>\n
+              </div>
+              <div class="fc-content">
+                <h4>Task Management</h4>
+                <p>Track assignments easily</p>
+                <p>Never miss a deadline</p>
+              </div>
+              <span class="fc-badge online">Active</span>
+            </div>
+            <div class="floating-card card-3">
+              <div
+                class="fc-avatar"
+                style="
+                  background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+                "
+              >
+                \n<i class="fas fa-file-alt">\n</i>\n
+              </div>
+              <div class="fc-content">
+                <h4>Document Vault</h4>
+                <p>Secure document storage</p>
+                <p>Share with peers safely</p>
+              </div>
+              <span class="fc-badge">Secure</span>
+            </div>
+          </div>
+          <div class="connection-lines">
+            <svg viewBox="0 0 400 400">
+              <path
+                class="connection-path"
+                d="M100,100 Q200,200 300,100"
+                fill="none"
+                stroke="url(#gradient)"
+                stroke-width="2"
+              />
+              <path
+                class="connection-path"
+                d="M100,300 Q200,200 300,300"
+                fill="none"
+                stroke="url(#gradient)"
+                stroke-width="2"
+              />
+              <defs>
+                <linearGradient id="gradient" x1="0%" y1="0%" x2="100%" y2="0%">
+                  <stop offset="0%" style="stop-color: #2563eb" />
+                  <stop offset="100%" style="stop-color: #06b6d4" />
+                </linearGradient>
+              </defs>
+            </svg>
+          </div>
+        </div>
+      </div>
+
+      <div class="scroll-indicator">
+        <span>Scroll to explore</span>
+        <i class="fas fa-chevron-down">\n</i>
+      </div>
+    </section>
+
+    <!-- Trusted By Section -->
+    <section class="trusted-section">
+      <div class="container">
+        <p class="trusted-label">Trusted by students from</p>
+        <div class="trusted-logos">
+          <div class="logo-item">IIT Delhi</div>
+          <div class="logo-item">NIT Trichy</div>
+          <div class="logo-item">BITS Pilani</div>
+          <div class="logo-item">VIT Vellore</div>
+          <div class="logo-item">IIM Bangalore</div>
+          <div class="logo-item">Anna University</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- How It Works Section -->
+    <section class="section how-it-works" id="how-it-works">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-badge">Simple Process</span>
+          <h2 class="section-title">How A³D Works</h2>
+          <p class="section-description">
+            One platform, two powerful systems — peer learning and student
+            management, seamlessly integrated.
+          </p>
+        </div>
+
+        <div class="dual-platform-intro">
+          <div class="platform-card p2p-card">
+            <div class="platform-icon">\n<i class="fas fa-users">\n</i>\n</div>
+            <h3>Peer-to-Peer Platform</h3>
+            <p>
+              Students connect with each other for learning, skill sharing,
+              doubt clearing, and mentorship across departments and colleges.
+            </p>
+          </div>
+          <div class="platform-divider">
+            \n<i class="fas fa-plus-circle">\n</i>\n
+          </div>
+          <div class="platform-card mgmt-card">
+            <div class="platform-icon">
+              \n<i class="fas fa-chart-bar">\n</i>\n
+            </div>
+            <h3>Management Platform</h3>
+            <p>
+              Track student profiles, department details, attendance, tasks, and
+              academic records in one organized, efficient dashboard.
+            </p>
+          </div>
+        </div>
+
+        <div class="steps-container">
+          <div class="step-card" data-aos="fade-up" data-aos-delay="100">
+            <div class="step-number">01</div>
+            <div class="step-icon">\n<i class="fas fa-user-plus">\n</i>\n</div>
+            <h3>Create Your Profile</h3>
+            <p>
+              Register with your name, college, department, year, and skills.
+              Your profile is your single identity on the platform.
+            </p>
+          </div>
+
+          <div class="step-card" data-aos="fade-up" data-aos-delay="200">
+            <div class="step-number">02</div>
+            <div class="step-icon">\n<i class="fas fa-search">\n</i>\n</div>
+            <h3>Find Peers & Connect</h3>
+            <p>
+              Discover students by skill, department, or year. Connect for doubt
+              clearing, mentorship, or skill exchange sessions.
+            </p>
+          </div>
+
+          <div class="step-card" data-aos="fade-up" data-aos-delay="300">
+            <div class="step-number">03</div>
+            <div class="step-icon">\n<i class="fas fa-tasks">\n</i>\n</div>
+            <h3>Manage Your Records</h3>
+            <p>
+              Track attendance, log tasks, update academic performance, and keep
+              everything organized from your dashboard.
+            </p>
+          </div>
+
+          <div class="step-card" data-aos="fade-up" data-aos-delay="400">
+            <div class="step-number">04</div>
+            <div class="step-icon">\n<i class="fas fa-chart-line">\n</i>\n</div>
+            <h3>Grow Academically</h3>
+            <p>
+              Monitor your growth metrics, earn badges, build your skill
+              portfolio, and make the campus experience more impactful.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="section features-section" id="features">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-badge">Platform Features</span>
+          <h2 class="section-title">Everything You Need to Succeed</h2>
+          <p class="section-description">
+            Powerful tools built for the modern student — connecting academic
+            management with peer collaboration.
+          </p>
+        </div>
+
+        <div class="features-grid">
+          <div class="feature-card">
+            <div class="feature-icon">\n<i class="fas fa-users">\n</i>\n</div>
+            <h3>Peer-to-Peer Learning</h3>
+            <p>
+              Connect with fellow students to exchange knowledge, clear doubts,
+              share skills, and mentor each other across disciplines.
+            </p>
+          </div>
+
+          <div class="feature-card">
+            <div class="feature-icon">
+              \n<i class="fas fa-clipboard-list">\n</i>\n
+            </div>
+            <h3>Student Management</h3>
+            <p>
+              Maintain and access student profiles with department, year,
+              attendance, tasks, and academic records efficiently.
+            </p>
+          </div>
+
+          <div class="feature-card">
+            <div class="feature-icon">
+              \n<i class="fas fa-calendar-check">\n</i>\n
+            </div>
+            <h3>Attendance Tracking</h3>
+            <p>
+              Monitor class attendance in real-time with automated alerts and
+              detailed monthly/weekly attendance logs.
+            </p>
+          </div>
+
+          <div class="feature-card">
+            <div class="feature-icon">\n<i class="fas fa-tasks">\n</i>\n</div>
+            <h3>Task & Assignment Manager</h3>
+            <p>
+              Create, assign, and track academic tasks and assignments with due
+              dates, priorities, and completion status.
+            </p>
+          </div>
+
+          <div class="feature-card">
+            <div class="feature-icon">
+              \n<i class="fas fa-book-open">\n</i>\n
+            </div>
+            <h3>Academic Records</h3>
+            <p>
+              View and manage semester-wise grades, GPA, subject performance,
+              and complete academic history in one place.
+            </p>
+          </div>
+
+          <div class="feature-card">
+            <div class="feature-icon">\n<i class="fas fa-trophy">\n</i>\n</div>
+            <h3>Badges & Achievements</h3>
+            <p>
+              Earn XP, badges, and recognition as you connect with peers,
+              complete tasks, and achieve academic milestones.
+            </p>
+          </div>
+
+          <div class="feature-card">
+            <div class="feature-icon">\n<i class="fas fa-video">\n</i>\n</div>
+            <h3>Video Collaboration</h3>
+            <p>
+              Built-in HD video sessions with screen sharing for doubt-clearing
+              sessions, group study, and mentorship meetings.
+            </p>
+          </div>
+
+          <div class="feature-card">
+            <div class="feature-icon">
+              \n<i class="fas fa-shield-alt">\n</i>\n
+            </div>
+            <h3>Verified Profiles</h3>
+            <p>
+              University email verification ensures a trusted, safe community of
+              genuine students and educators.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Student Management Section -->
+    <section class="section management-section" id="management">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-badge">Management Dashboard</span>
+          <h2 class="section-title">Your Academic Hub</h2>
+          <p class="section-description">
+            Login to access your personalized management dashboard — attendance,
+            tasks, grades, and more.
+          </p>
+        </div>
+
+        <div class="management-preview" id="managementPreview">
+          <!-- Full management panel (shown when logged in) -->
+          <div class="management-locked" id="managementLocked">
+            <div class="lock-icon">\n<i class="fas fa-lock">\n</i>\n</div>
+            <h3>Sign in to Access Your Dashboard</h3>
+            <p>
+              Login or register to view and manage your academic records,
+              attendance, tasks, and peer connections.
+            </p>
+            <div class="lock-buttons">
+              <button class="btn btn-primary" onclick="openModal('loginModal')">
+                \n<i class="fas fa-sign-in-alt">\n</i> Sign In
+              </button>
+              <button
+                class="btn btn-outline"
+                onclick="openModal('registerModal')"
+              >
+                \n<i class="fas fa-user-plus">\n</i> Register
+              </button>
+            </div>
+          </div>
+
+          <div
+            class="management-dashboard"
+            id="managementDashboard"
+            style="display: none"
+          >
+            <div class="mgmt-tabs">
+              <button
+                class="mgmt-tab active"
+                id="tab-overview"
+                onclick="switchMgmtTab('overview')"
+              >
+                \n<i class="fas fa-th-large">\n</i> Overview
+              </button>
+              <button
+                class="mgmt-tab"
+                id="tab-attendance"
+                onclick="switchMgmtTab('attendance')"
+              >
+                \n<i class="fas fa-calendar-check">\n</i> Attendance
+              </button>
+              <button
+                class="mgmt-tab"
+                id="tab-tasks"
+                onclick="switchMgmtTab('tasks')"
+              >
+                \n<i class="fas fa-tasks">\n</i> Tasks
+              </button>
+              <button
+                class="mgmt-tab"
+                id="tab-academic"
+                onclick="switchMgmtTab('academic')"
+              >
+                \n<i class="fas fa-book">\n</i> Academics
+              </button>
+              <button
+                class="mgmt-tab"
+                id="tab-peers"
+                onclick="switchMgmtTab('peers')"
+              >
+                \n<i class="fas fa-users">\n</i> My Peers
+              </button>
+            </div>
+
+            <!-- Overview Tab -->
+            <div class="mgmt-pane active" id="pane-overview">
+              <div class="overview-grid">
+                <div class="overview-profile-card">
+                  <div class="ov-avatar" id="ovAvatar">AS</div>
+                  <div class="ov-info">
+                    <h3 id="ovName">Student Name</h3>
+                    <p id="ovDept">
+                      \n<i class="fas fa-building">\n</i> Department
+                    </p>
+                    <p id="ovYear">\n<i class="fas fa-calendar">\n</i> Year</p>
+                    <p id="ovCollege">
+                      \n<i class="fas fa-university">\n</i> College
+                    </p>
+                    <div class="ov-skills" id="ovSkills">\n</div>
+                  </div>
+                </div>
+                <div class="overview-stats">
+                  <div class="ov-stat-item">
+                    <div class="ov-stat-icon attend">
+                      \n<i class="fas fa-calendar-check">\n</i>\n
+                    </div>
+                    <div>
+                      <div class="ov-stat-val" id="ovAttendancePct">--%</div>
+                      <div class="ov-stat-lbl">Attendance</div>
+                      <div class="progress-bar">
+                        \n
+                        <div
+                          class="progress-fill attend"
+                          id="ovAttendBar"
+                          style="width: 0%"
+                        >
+                          \n
+                        </div>
+                        \n
+                      </div>
+                    </div>
+                  </div>
+                  <div class="ov-stat-item">
+                    <div class="ov-stat-icon tasks">
+                      \n<i class="fas fa-check-circle">\n</i>\n
+                    </div>
+                    <div>
+                      <div class="ov-stat-val" id="ovTasksDone">--/--</div>
+                      <div class="ov-stat-lbl">Tasks Completed</div>
+                      <div class="progress-bar">
+                        \n
+                        <div
+                          class="progress-fill tasks"
+                          id="ovTaskBar"
+                          style="width: 0%"
+                        >
+                          \n
+                        </div>
+                        \n
+                      </div>
+                    </div>
+                  </div>
+                  <div class="ov-stat-item">
+                    <div class="ov-stat-icon gpa">
+                      \n<i class="fas fa-star">\n</i>\n
+                    </div>
+                    <div>
+                      <div class="ov-stat-val" id="ovGPA">--</div>
+                      <div class="ov-stat-lbl">Current GPA</div>
+                      <div class="progress-bar">
+                        \n
+                        <div
+                          class="progress-fill gpa"
+                          id="ovGPABar"
+                          style="width: 0%"
+                        >
+                          \n
+                        </div>
+                        \n
+                      </div>
+                    </div>
+                  </div>
+                  <div class="ov-stat-item">
+                    <div class="ov-stat-icon conn">
+                      \n<i class="fas fa-users">\n</i>\n
+                    </div>
+                    <div>
+                      <div class="ov-stat-val" id="ovConnections">--</div>
+                      <div class="ov-stat-lbl">Peer Connections</div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Attendance Tab -->
+            <div class="mgmt-pane" id="pane-attendance">
+              <div class="pane-header">
+                <h3>Attendance Tracker</h3>
+                <button
+                  class="btn btn-primary btn-sm"
+                  onclick="markAttendance()"
+                >
+                  \n<i class="fas fa-plus">\n</i> Mark Today
+                </button>
+              </div>
+              <div class="attendance-summary" id="attendanceSummary">\n</div>
+              <div class="attendance-log" id="attendanceLog">\n</div>
+            </div>
+
+            <!-- Tasks Tab -->
+            <div class="mgmt-pane" id="pane-tasks">
+              <div class="pane-header">
+                <h3>Task Manager</h3>
+                <button
+                  class="btn btn-primary btn-sm"
+                  onclick="openModal('taskModal')"
+                >
+                  \n<i class="fas fa-plus">\n</i> New Task
+                </button>
+              </div>
+              <div class="tasks-list" id="tasksList">\n</div>
+            </div>
+
+            <!-- Academic Tab -->
+            <div class="mgmt-pane" id="pane-academic">
+              <div class="pane-header">
+                <h3>Academic Records</h3>
+                <button
+                  class="btn btn-outline btn-sm"
+                  onclick="openModal('gradeModal')"
+                >
+                  \n<i class="fas fa-plus">\n</i> Add Grade
+                </button>
+              </div>
+              <div class="academic-records" id="academicRecords">\n</div>
+            </div>
+
+            <!-- Peers Tab -->
+            <div class="mgmt-pane" id="pane-peers">
+              <div class="pane-header">
+                <h3>My Peer Connections</h3>
+              </div>
+              <div class="peers-list" id="peersList">\n</div>
+            </div>
+
+            <!-- Documents Tab -->
+            <div class="mgmt-pane" id="pane-docs">
+              <div class="pane-header">
+                <h3>My Documents</h3>
+                <button
+                  class="btn btn-primary btn-sm"
+                  onclick="openModal('docAddModal')"
+                >
+                  \n<i class="fas fa-plus">\n</i> Add Document
+                </button>
+              </div>
+              <div class="doc-toolbar" id="docToolbar">
+                <button
+                  class="btn btn-sm filter-tab active"
+                  data-docfilter="all"
+                  onclick="filterDocs('all')"
+                >
+                  All
+                </button>
+                <button
+                  class="btn btn-sm filter-tab"
+                  data-docfilter="assignment"
+                  onclick="filterDocs('assignment')"
+                >
+                  Assignments
+                </button>
+                <button
+                  class="btn btn-sm filter-tab"
+                  data-docfilter="notes"
+                  onclick="filterDocs('notes')"
+                >
+                  Notes
+                </button>
+                <button
+                  class="btn btn-sm filter-tab"
+                  data-docfilter="certificate"
+                  onclick="filterDocs('certificate')"
+                >
+                  Certificates
+                </button>
+                <button
+                  class="btn btn-sm filter-tab"
+                  data-docfilter="other"
+                  onclick="filterDocs('other')"
+                >
+                  Other
+                </button>
+              </div>
+              <div class="docs-list" id="docsList">\n</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Connect / Skills Browse Section -->
+    <section class="section skills-section" id="skills">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-badge">Connect &amp; Collaborate</span>
+          <h2 class="section-title">Find Your Learning Partner</h2>
+          <p class="section-description">
+            Discover fellow students ready to collaborate, share skills, and
+            grow together.
+          </p>
+        </div>
+
+        <!-- Search and Filters -->
+        <div class="skills-toolbar">
+          <div class="search-box">
+            <i class="fas fa-search">\n</i>
+            <input
+              type="text"
+              id="skillSearch"
+              placeholder="Search students, skills or departments..."
+              oninput="filterSkills()"
+            />
+          </div>
+
+          <div class="filter-tabs">
+            <button
+              class="filter-tab active"
+              data-filter="all"
+              onclick="setFilter('all')"
+            >
+              All
+            </button>
+            <button
+              class="filter-tab"
+              data-filter="technology"
+              onclick="setFilter('technology')"
+            >
+              Technology
+            </button>
+            <button
+              class="filter-tab"
+              data-filter="creative"
+              onclick="setFilter('creative')"
+            >
+              Creative
+            </button>
+            <button
+              class="filter-tab"
+              data-filter="language"
+              onclick="setFilter('language')"
+            >
+              Languages
+            </button>
+            <button
+              class="filter-tab"
+              data-filter="academic"
+              onclick="setFilter('academic')"
+            >
+              Academic
+            </button>
+            <button
+              class="filter-tab"
+              data-filter="music"
+              onclick="setFilter('music')"
+            >
+              Music
+            </button>
+          </div>
+        </div>
+
+        <!-- Skills Grid -->
+        <div class="skills-grid" id="skillsGrid">
+          <!-- Skills will be dynamically populated -->
+        </div>
+
+        <div class="skills-cta">
+          <button
+            class="btn btn-primary btn-lg"
+            onclick="openModal('registerModal')"
+          >
+            <i class="fas fa-user-plus">\n</i>
+            Join &amp; Connect
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section class="section testimonials-section" id="testimonials">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-badge">Success Stories</span>
+          <h2 class="section-title">What Students Say</h2>
+          <p class="section-description">
+            Real stories from students who transformed their academic journey
+            through A³D.
+          </p>
+        </div>
+
+        <div class="testimonials-slider">
+          <div class="testimonial-card active">
+            <div class="testimonial-content">
+              <div class="quote-icon">
+                \n<i class="fas fa-quote-left">\n</i>\n
+              </div>
+              <p>
+                "A³D helped me connect with seniors for guidance while tracking
+                my attendance and tasks in one place. My academic performance
+                improved significantly!"
+              </p>
+            </div>
+            <div class="testimonial-author">
+              <div
+                class="author-avatar"
+                style="
+                  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+                "
+              >
+                VR
+              </div>
+              <div class="author-info">
+                <h4>Vikram Rajan</h4>
+                <p>Computer Science, IIT Madras · 3rd Year</p>
+              </div>
+              <div class="author-rating">
+                <i class="fas fa-star">\n</i>\n<i class="fas fa-star">\n</i>\n<i
+                  class="fas fa-star"
+                  >\n</i
+                >\n<i class="fas fa-star">\n</i>\n<i class="fas fa-star">\n</i>
+              </div>
+            </div>
+          </div>
+
+          <div class="testimonial-card">
+            <div class="testimonial-content">
+              <div class="quote-icon">
+                \n<i class="fas fa-quote-left">\n</i>\n
+              </div>
+              <p>
+                "The peer-to-peer feature connected me with a web dev mentor
+                from a senior year. And the management dashboard keeps all my
+                records perfectly organized!"
+              </p>
+            </div>
+            <div class="testimonial-author">
+              <div
+                class="author-avatar"
+                style="
+                  background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+                "
+              >
+                SK
+              </div>
+              <div class="author-info">
+                <h4>Sneha Krishnan</h4>
+                <p>Information Technology, NIT Trichy · 2nd Year</p>
+              </div>
+              <div class="author-rating">
+                <i class="fas fa-star">\n</i>\n<i class="fas fa-star">\n</i>\n<i
+                  class="fas fa-star"
+                  >\n</i
+                >\n<i class="fas fa-star">\n</i>\n<i class="fas fa-star">\n</i>
+              </div>
+            </div>
+          </div>
+
+          <div class="testimonial-card">
+            <div class="testimonial-content">
+              <div class="quote-icon">
+                \n<i class="fas fa-quote-left">\n</i>\n
+              </div>
+              <p>
+                "As an admin, I can now effortlessly monitor student records and
+                engagement in a single platform. A³D has truly digitized our
+                campus management!"
+              </p>
+            </div>
+            <div class="testimonial-author">
+              <div
+                class="author-avatar"
+                style="
+                  background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+                "
+              >
+                AP
+              </div>
+              <div class="author-info">
+                <h4>Dr. Arjun Pillai</h4>
+                <p>Faculty Coordinator, VIT Vellore</p>
+              </div>
+              <div class="author-rating">
+                <i class="fas fa-star">\n</i>\n<i class="fas fa-star">\n</i>\n<i
+                  class="fas fa-star"
+                  >\n</i
+                >\n<i class="fas fa-star">\n</i>\n<i
+                  class="fas fa-star-half-alt"
+                  >\n</i
+                >
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="testimonial-controls">
+          <button class="testimonial-btn prev" onclick="changeTestimonial(-1)">
+            \n<i class="fas fa-chevron-left">\n</i>\n
+          </button>
+          <div class="testimonial-dots">
+            <span class="dot active" onclick="goToTestimonial(0)">\n</span>
+            <span class="dot" onclick="goToTestimonial(1)">\n</span>
+            <span class="dot" onclick="goToTestimonial(2)">\n</span>
+          </div>
+          <button class="testimonial-btn next" onclick="changeTestimonial(1)">
+            \n<i class="fas fa-chevron-right">\n</i>\n
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta-section">
+      <div class="cta-bg">
+        <div class="cta-shape shape-1">\n</div>
+        <div class="cta-shape shape-2">\n</div>
+      </div>
+      <div class="container">
+        <div class="cta-content">
+          <h2>Ready to Transform Your Campus Experience?</h2>
+          <p>
+            Join 15,000+ students already growing together. It only takes 2
+            minutes to create your profile.
+          </p>
+          <div class="cta-buttons">
+            <button
+              class="btn btn-white btn-lg"
+              onclick="openModal('registerModal')"
+            >
+              <i class="fas fa-rocket">\n</i>
+              Get Started Free
+            </button>
+            <button
+              class="btn btn-ghost-white btn-lg"
+              onclick="openModal('contactModal')"
+            >
+              <i class="fas fa-envelope">\n</i>
+              Contact Us
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="section contact-section" id="contact">
+      <div class="container">
+        <div class="contact-grid">
+          <div class="contact-info">
+            <span class="section-badge">Get In Touch</span>
+            <h2>Let's Connect</h2>
+            <p>
+              Have questions about A³D? We'd love to hear from you. Reach out
+              for partnerships, support, or campus integration.
+            </p>
+
+            <div class="contact-details">
+              <div class="contact-item">
+                <div class="contact-icon">
+                  \n<i class="fas fa-envelope">\n</i>\n
+                </div>
+                <div>
+                  <h4>Email</h4>
+                  <p>hello@a3d-platform.com</p>
+                </div>
+              </div>
+              <div class="contact-item">
+                <div class="contact-icon">
+                  \n<i class="fas fa-phone">\n</i>\n
+                </div>
+                <div>
+                  <h4>Phone</h4>
+                  <p>+91 98765 43210</p>
+                </div>
+              </div>
+              <div class="contact-item">
+                <div class="contact-icon">
+                  \n<i class="fas fa-map-marker-alt">\n</i>\n
+                </div>
+                <div>
+                  <h4>Office</h4>
+                  <p>
+                    EduTech Hub, Koramangala<br />Bangalore, Karnataka 560034
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <div class="social-links">
+              <a href="#" class="social-link"
+                >\n<i class="fab fa-twitter">\n</i>\n</a
+              >
+              <a href="#" class="social-link"
+                >\n<i class="fab fa-linkedin-in">\n</i>\n</a
+              >
+              <a href="#" class="social-link"
+                >\n<i class="fab fa-instagram">\n</i>\n</a
+              >
+              <a href="#" class="social-link"
+                >\n<i class="fab fa-discord">\n</i>\n</a
+              >
+            </div>
+          </div>
+
+          <div class="contact-form-container">
+            <form
+              class="contact-form"
+              id="contactForm"
+              onsubmit="submitContactForm(event)"
+            >
+              <div class="form-group">
+                <label for="contactName">Full Name</label>
+                <input
+                  type="text"
+                  id="contactName"
+                  required
+                  placeholder="Enter your name"
+                />
+              </div>
+              <div class="form-group">
+                <label for="contactEmail">Email Address</label>
+                <input
+                  type="email"
+                  id="contactEmail"
+                  required
+                  placeholder="Enter your email"
+                />
+              </div>
+              <div class="form-group">
+                <label for="contactSubject">Subject</label>
+                <select id="contactSubject" required>
+                  <option value="">Select a topic</option>
+                  <option value="general">General Inquiry</option>
+                  <option value="support">Technical Support</option>
+                  <option value="partnership">Campus Partnership</option>
+                  <option value="feedback">Feedback</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="contactMessage">Message</label>
+                <textarea
+                  id="contactMessage"
+                  rows="5"
+                  required
+                  placeholder="Write your message..."
+                >
+\n</textarea
+                >
+              </div>
+              <button type="submit" class="btn btn-primary btn-block">
+                <i class="fas fa-paper-plane">\n</i>
+                Send Message
+              </button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+      <div class="container">
+        <div class="footer-grid">
+          <div class="footer-brand">
+            <a href="#" class="footer-logo">
+              <i class="fas fa-graduation-cap">\n</i>
+              <span>A&sup3;<strong>D</strong>\n</span>
+            </a>
+            <p>
+              A smart digital platform empowering students through peer
+              collaboration and efficient academic management.
+            </p>
+            <div class="footer-newsletter">
+              <h4>Subscribe to our newsletter</h4>
+              <form
+                class="newsletter-form"
+                onsubmit="subscribeNewsletter(event)"
+              >
+                <input type="email" placeholder="Enter your email" required />
+                <button type="submit">
+                  \n<i class="fas fa-arrow-right">\n</i>\n
+                </button>
+              </form>
+            </div>
+          </div>
+
+          <div class="footer-links">
+            <h4>Platform</h4>
+            <ul>
+              <li>\n<a href="#how-it-works">How It Works</a>\n</li>
+              <li>\n<a href="#features">Features</a>\n</li>
+              <li>\n<a href="#skills">Connect</a>\n</li>
+              <li>\n<a href="#management">Management</a>\n</li>
+            </ul>
+          </div>
+
+          <div class="footer-links">
+            <h4>Company</h4>
+            <ul>
+              <li>\n<a href="#">About Us</a>\n</li>
+              <li>\n<a href="#">Careers</a>\n</li>
+              <li>\n<a href="#">Press Kit</a>\n</li>
+              <li>\n<a href="#contact">Contact</a>\n</li>
+            </ul>
+          </div>
+
+          <div class="footer-links">
+            <h4>Resources</h4>
+            <ul>
+              <li>\n<a href="#">Help Center</a>\n</li>
+              <li>\n<a href="#">Campus Guide</a>\n</li>
+              <li>\n<a href="#">Community</a>\n</li>
+              <li>\n<a href="#">Developers</a>\n</li>
+            </ul>
+          </div>
+
+          <div class="footer-links">
+            <h4>Legal</h4>
+            <ul>
+              <li>\n<a href="#">Privacy Policy</a>\n</li>
+              <li>\n<a href="#">Terms of Service</a>\n</li>
+              <li>\n<a href="#">Cookie Policy</a>\n</li>
+              <li>\n<a href="#">GDPR</a>\n</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="footer-bottom">
+          <p>
+            &copy; 2026 A&sup3;D Inc. All rights reserved. | Student
+            Peer-to-Peer &amp; Management Platform
+          </p>
+          <div class="footer-bottom-links">
+            <a href="#">Privacy</a>
+            <a href="#">Terms</a>
+            <a href="#">Sitemap</a>
+          </div>
+        </div>
+      </div>
+    </footer>
+
+    <!-- ======== MODALS ======== -->
+
+    <!-- Login Modal -->
+    <div class="modal" id="loginModal">
+      <div class="modal-overlay" onclick="closeModal('loginModal')">\n</div>
+      <div class="modal-content">
+        <button class="modal-close" onclick="closeModal('loginModal')">
+          <i class="fas fa-times">\n</i>
+        </button>
+        <div class="modal-header">
+          <div class="modal-icon">\n<i class="fas fa-sign-in-alt">\n</i>\n</div>
+          <h2>Welcome Back</h2>
+          <p>Sign in to continue your academic journey</p>
+        </div>
+        <form class="modal-form" onsubmit="handleLogin(event)">
+          <div class="form-group">
+            <label for="loginEmail">Email Address</label>
+            <div class="input-with-icon">
+              <i class="fas fa-envelope">\n</i>
+              <input
+                type="email"
+                id="loginEmail"
+                required
+                placeholder="your@university.edu"
+              />
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="loginPassword">Password</label>
+            <div class="input-with-icon">
+              <i class="fas fa-lock">\n</i>
+              <input
+                type="password"
+                id="loginPassword"
+                required
+                placeholder="Enter your password"
+              />
+              <button
+                type="button"
+                class="password-toggle"
+                onclick="togglePassword('loginPassword')"
+              >
+                <i class="fas fa-eye">\n</i>
+              </button>
+            </div>
+          </div>
+          <div class="form-row">
+            <label class="checkbox-label">
+              <input type="checkbox" checked />
+              <span>Remember me</span>
+            </label>
+            <a href="#" class="forgot-link">Forgot password?</a>
+          </div>
+          <button type="submit" class="btn btn-primary btn-block">
+            Sign In
+          </button>
+          <div class="auth-divider">
+            <span>or continue with</span>
+          </div>
+          <div class="social-auth">
+            <button type="button" class="social-auth-btn google">
+              \n<i class="fab fa-google">\n</i> Google
+            </button>
+            <button type="button" class="social-auth-btn linkedin">
+              \n<i class="fab fa-linkedin-in">\n</i> LinkedIn
+            </button>
+          </div>
+          <p class="auth-switch">
+            Don't have an account?
+            <a href="#" onclick="switchModal('loginModal', 'registerModal')"
+              >Sign up</a
+            >
+          </p>
+        </form>
+      </div>
+    </div>
+
+    <!-- Register Modal -->
+    <div class="modal" id="registerModal">
+      <div class="modal-overlay" onclick="closeModal('registerModal')">\n</div>
+      <div class="modal-content modal-lg">
+        <button class="modal-close" onclick="closeModal('registerModal')">
+          <i class="fas fa-times">\n</i>
+        </button>
+
+        <div class="register-container">
+          <div class="register-sidebar">
+            <h2>Join A³D</h2>
+            <p>
+              Start your smart campus journey — learn, connect, and manage
+              everything in one place
+            </p>
+            <ul class="register-benefits">
+              <li>
+                \n<i class="fas fa-check-circle">\n</i> Free to join and use
+              </li>
+              <li>
+                \n<i class="fas fa-check-circle">\n</i> Connect with 15,000+
+                students
+              </li>
+              <li>
+                \n<i class="fas fa-check-circle">\n</i> Manage attendance &amp;
+                tasks
+              </li>
+              <li>
+                \n<i class="fas fa-check-circle">\n</i> Track academic records
+              </li>
+              <li>
+                \n<i class="fas fa-check-circle">\n</i> Earn certificates &amp;
+                badges
+              </li>
+            </ul>
+          </div>
+
+          <div class="register-form-container">
+            <div class="register-steps">
+              <div class="step active" data-step="1">
+                \n<span class="step-num">1</span>\n<span class="step-label"
+                  >Account</span
+                >\n
+              </div>
+              <div class="step" data-step="2">
+                \n<span class="step-num">2</span>\n<span class="step-label"
+                  >Profile</span
+                >\n
+              </div>
+              <div class="step" data-step="3">
+                \n<span class="step-num">3</span>\n<span class="step-label"
+                  >Skills</span
+                >\n
+              </div>
+            </div>
+
+            <form
+              class="register-form"
+              id="registerForm"
+              onsubmit="handleRegister(event)"
+            >
+              <!-- Step 1: Account Details -->
+              <div class="form-step active" data-step="1">
+                <div class="form-group">
+                  <label for="regName">Full Name</label>
+                  <input
+                    type="text"
+                    id="regName"
+                    required
+                    placeholder="Enter your full name"
+                  />
+                </div>
+                <div class="form-group">
+                  <label for="regEmail">University Email</label>
+                  <input
+                    type="email"
+                    id="regEmail"
+                    required
+                    placeholder="your@university.edu"
+                  />
+                </div>
+                <div class="form-group">
+                  <label for="regPassword">Create Password</label>
+                  <div class="input-with-icon">
+                    <input
+                      type="password"
+                      id="regPassword"
+                      required
+                      placeholder="Min 8 characters"
+                    />
+                    <button
+                      type="button"
+                      class="password-toggle"
+                      onclick="togglePassword('regPassword')"
+                    >
+                      <i class="fas fa-eye">\n</i>
+                    </button>
+                  </div>
+                  <div class="password-strength" id="passwordStrength">\n</div>
+                </div>
+                <button
+                  type="button"
+                  class="btn btn-primary btn-block"
+                  onclick="nextStep(2)"
+                >
+                  Continue
+                </button>
+              </div>
+
+              <!-- Step 2: Profile Details -->
+              <div class="form-step" data-step="2">
+                <div class="form-group">
+                  <label for="regUniversity">University / College</label>
+                  <input
+                    type="text"
+                    id="regUniversity"
+                    required
+                    placeholder="e.g., IIT Delhi"
+                  />
+                </div>
+                <div class="form-row-2">
+                  <div class="form-group">
+                    <label for="regDepartment">Department</label>
+                    <input
+                      type="text"
+                      id="regDepartment"
+                      required
+                      placeholder="e.g., Computer Science"
+                    />
+                  </div>
+                  <div class="form-group">
+                    <label for="regCourse">Course / Major</label>
+                    <input
+                      type="text"
+                      id="regCourse"
+                      required
+                      placeholder="e.g., B.Tech CSE"
+                    />
+                  </div>
+                </div>
+                <div class="form-row-2">
+                  <div class="form-group">
+                    <label for="regYear">Year</label>
+                    <select id="regYear" required>
+                      <option value="">Select</option>
+                      <option value="1">1st Year</option>
+                      <option value="2">2nd Year</option>
+                      <option value="3">3rd Year</option>
+                      <option value="4">4th Year</option>
+                      <option value="5">5th Year</option>
+                      <option value="pg">Post Graduate</option>
+                    </select>
+                  </div>
+                  <div class="form-group">
+                    <label for="regRollNo">Roll Number</label>
+                    <input
+                      type="text"
+                      id="regRollNo"
+                      placeholder="Optional roll number"
+                    />
+                  </div>
+                </div>
+                <div class="form-group">
+                  <label for="regBio">Short Bio (Optional)</label>
+                  <textarea
+                    id="regBio"
+                    rows="2"
+                    placeholder="Tell others about yourself..."
+                  >
+\n</textarea
+                  >
+                </div>
+                <div class="btn-row">
+                  <button
+                    type="button"
+                    class="btn btn-ghost"
+                    onclick="prevStep(1)"
+                  >
+                    Back
+                  </button>
+                  <button
+                    type="button"
+                    class="btn btn-primary"
+                    onclick="nextStep(3)"
+                  >
+                    Continue
+                  </button>
+                </div>
+              </div>
+
+              <!-- Step 3: Skills -->
+              <div class="form-step" data-step="3">
+                <div class="form-group">
+                  <label>Skills You Can Teach / Share</label>
+                  <div class="tags-input" id="teachSkillsInput">
+                    <div class="tags-container" id="teachSkillsTags">\n</div>
+                    <input
+                      type="text"
+                      placeholder="Type a skill and press Enter"
+                      onkeydown="addSkillTag(event, 'teachSkills')"
+                    />
+                  </div>
+                </div>
+                <div class="form-group">
+                  <label>Skills You Want to Learn</label>
+                  <div class="tags-input" id="learnSkillsInput">
+                    <div class="tags-container" id="learnSkillsTags">\n</div>
+                    <input
+                      type="text"
+                      placeholder="Type a skill and press Enter"
+                      onkeydown="addSkillTag(event, 'learnSkills')"
+                    />
+                  </div>
+                </div>
+                <div class="form-group">
+                  <label class="checkbox-label">
+                    <input type="checkbox" required />
+                    <span
+                      >I agree to the <a href="#">Terms of Service</a> and
+                      <a href="#">Privacy Policy</a>\n</span
+                    >
+                  </label>
+                </div>
+                <div class="btn-row">
+                  <button
+                    type="button"
+                    class="btn btn-ghost"
+                    onclick="prevStep(2)"
+                  >
+                    Back
+                  </button>
+                  <button type="submit" class="btn btn-primary">
+                    Create Account
+                  </button>
+                </div>
+              </div>
+            </form>
+
+            <p class="auth-switch">
+              Already have an account?
+              <a href="#" onclick="switchModal('registerModal', 'loginModal')"
+                >Sign in</a
+              >
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Profile Modal (Peer View) -->
+    <div class="modal" id="profileModal">
+      <div class="modal-overlay" onclick="closeModal('profileModal')">\n</div>
+      <div class="modal-content modal-lg">
+        <button class="modal-close" onclick="closeModal('profileModal')">
+          <i class="fas fa-times">\n</i>
+        </button>
+        <div class="profile-modal-content" id="profileModalContent">
+          <!-- Dynamic content -->
+        </div>
+      </div>
+    </div>
+
+    <!-- Add Task Modal -->
+    <div class="modal" id="taskModal">
+      <div class="modal-overlay" onclick="closeModal('taskModal')">\n</div>
+      <div class="modal-content">
+        <button class="modal-close" onclick="closeModal('taskModal')">
+          \n<i class="fas fa-times">\n</i>\n
+        </button>
+        <div class="modal-header">
+          <div class="modal-icon">\n<i class="fas fa-tasks">\n</i>\n</div>
+          <h2>Add New Task</h2>
+          <p>Create an academic task or assignment</p>
+        </div>
+        <form class="modal-form" onsubmit="addTask(event)">
+          <div class="form-group">
+            <label for="taskTitle">Task Title</label>
+            <input
+              type="text"
+              id="taskTitle"
+              required
+              placeholder="e.g., Submit DSA Assignment"
+            />
+          </div>
+          <div class="form-group">
+            <label for="taskSubject">Subject</label>
+            <input
+              type="text"
+              id="taskSubject"
+              placeholder="e.g., Data Structures"
+            />
+          </div>
+          <div class="form-row-2">
+            <div class="form-group">
+              <label for="taskDue">Due Date</label>
+              <input type="date" id="taskDue" />
+            </div>
+            <div class="form-group">
+              <label for="taskPriority">Priority</label>
+              <select id="taskPriority">
+                <option value="low">Low</option>
+                <option value="medium" selected>Medium</option>
+                <option value="high">High</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="taskNotes">Notes (Optional)</label>
+            <textarea id="taskNotes" rows="2" placeholder="Additional notes...">
+\n</textarea
+            >
+          </div>
+          <button type="submit" class="btn btn-primary btn-block">
+            \n<i class="fas fa-plus">\n</i> Add Task
+          </button>
+        </form>
+      </div>
+    </div>
+
+    <!-- Add Grade Modal -->
+    <div class="modal" id="gradeModal">
+      <div class="modal-overlay" onclick="closeModal('gradeModal')">\n</div>
+      <div class="modal-content">
+        <button class="modal-close" onclick="closeModal('gradeModal')">
+          \n<i class="fas fa-times">\n</i>\n
+        </button>
+        <div class="modal-header">
+          <div class="modal-icon">\n<i class="fas fa-book">\n</i>\n</div>
+          <h2>Add Academic Record</h2>
+          <p>Log your subject grade</p>
+        </div>
+        <form class="modal-form" onsubmit="addGrade(event)">
+          <div class="form-group">
+            <label for="gradeSubject">Subject Name</label>
+            <input
+              type="text"
+              id="gradeSubject"
+              required
+              placeholder="e.g., Data Structures"
+            />
+          </div>
+          <div class="form-row-2">
+            <div class="form-group">
+              <label for="gradeSemester">Semester</label>
+              <select id="gradeSemester">
+                <option>Sem 1</option>
+                \n
+                <option>Sem 2</option>
+                \n
+                <option>Sem 3</option>
+                <option>Sem 4</option>
+                \n
+                <option>Sem 5</option>
+                \n
+                <option>Sem 6</option>
+                <option>Sem 7</option>
+                \n
+                <option>Sem 8</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="gradeScore">Grade / Score</label>
+              <input
+                type="text"
+                id="gradeScore"
+                required
+                placeholder="e.g., A+ or 9.5"
+              />
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="gradeCredits">Credits</label>
+            <input
+              type="number"
+              id="gradeCredits"
+              min="1"
+              max="10"
+              placeholder="e.g., 4"
+            />
+          </div>
+          <button type="submit" class="btn btn-primary btn-block">
+            \n<i class="fas fa-save">\n</i> Save Record
+          </button>
+        </form>
+      </div>
+    </div>
+
+    <!-- Contact / Sales Modal -->
+    <div class="modal" id="contactModal">
+      <div class="modal-overlay" onclick="closeModal('contactModal')">\n</div>
+      <div class="modal-content">
+        <button class="modal-close" onclick="closeModal('contactModal')">
+          \n<i class="fas fa-times">\n</i>\n
+        </button>
+        <div class="modal-header">
+          <div class="modal-icon">\n<i class="fas fa-building">\n</i>\n</div>
+          <h2>Campus Integration</h2>
+          <p>Get A³D for your institution</p>
+        </div>
+        <form class="modal-form" onsubmit="submitSalesForm(event)">
+          <div class="form-group">
+            <label for="salesName">Your Name</label>
+            <input
+              type="text"
+              id="salesName"
+              required
+              placeholder="Enter your name"
+            />
+          </div>
+          <div class="form-group">
+            <label for="salesEmail">Work Email</label>
+            <input
+              type="email"
+              id="salesEmail"
+              required
+              placeholder="your@institution.edu"
+            />
+          </div>
+          <div class="form-group">
+            <label for="salesInstitution">Institution Name</label>
+            <input
+              type="text"
+              id="salesInstitution"
+              required
+              placeholder="e.g., XYZ University"
+            />
+          </div>
+          <div class="form-group">
+            <label for="salesSize">Estimated Users</label>
+            <select id="salesSize" required>
+              <option value="">Select</option>
+              <option value="100-500">100 - 500 students</option>
+              <option value="500-1000">500 - 1,000 students</option>
+              <option value="1000-5000">1,000 - 5,000 students</option>
+              <option value="5000+">5,000+ students</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="salesMessage">Message (Optional)</label>
+            <textarea
+              id="salesMessage"
+              rows="3"
+              placeholder="Tell us about your requirements..."
+            >
+\n</textarea
+            >
+          </div>
+          <button type="submit" class="btn btn-primary btn-block">
+            Submit Request
+          </button>
+        </form>
+      </div>
+    </div>
+
+    <!-- ===== DOCUMENT MODALS ===== -->
+
+    <!-- Add / Edit Document Modal -->
+    <div class="modal" id="docAddModal">
+      <div class="modal-overlay" onclick="closeModal('docAddModal')">\n</div>
+      <div class="modal-content">
+        <button class="modal-close" onclick="closeModal('docAddModal')">
+          \n<i class="fas fa-times">\n</i>\n
+        </button>
+        <div class="modal-header">
+          <div class="modal-icon">\n<i class="fas fa-file-plus">\n</i>\n</div>
+          <h2 id="docModalTitle">Add Document</h2>
+          <p>Save assignments, notes, certificates and more</p>
+        </div>
+        <form class="modal-form" onsubmit="saveDocument(event)">
+          <input type="hidden" id="docEditId" value="" />
+          <div class="form-group">
+            <label for="docTitle">Document Title</label>
+            <input
+              type="text"
+              id="docTitle"
+              required
+              placeholder="e.g., DSA Assignment 3"
+            />
+          </div>
+          <div class="form-row-2">
+            <div class="form-group">
+              <label for="docType">Type</label>
+              <select id="docType" required>
+                <option value="assignment">Assignment</option>
+                <option value="notes">Notes</option>
+                <option value="certificate">Certificate</option>
+                <option value="other">Other</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="docSubject">Subject</label>
+              <input
+                type="text"
+                id="docSubject"
+                placeholder="e.g., Data Structures"
+              />
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="docDescription">Description</label>
+            <input
+              type="text"
+              id="docDescription"
+              placeholder="Brief description..."
+            />
+          </div>
+          <div class="form-group">
+            <label for="docContent">Content / Notes</label>
+            <textarea
+              id="docContent"
+              rows="5"
+              placeholder="Paste your notes, assignment text, or details here..."
+            >
+\n</textarea
+            >
+          </div>
+          <button
+            type="submit"
+            class="btn btn-primary btn-block"
+            id="docSaveBtn"
+          >
+            <i class="fas fa-save">\n</i> Save Document
+          </button>
+        </form>
+      </div>
+    </div>
+
+    <!-- View Document Modal -->
+    <div class="modal" id="docViewModal">
+      <div class="modal-overlay" onclick="closeModal('docViewModal')">\n</div>
+      <div class="modal-content modal-lg">
+        <button class="modal-close" onclick="closeModal('docViewModal')">
+          \n<i class="fas fa-times">\n</i>\n
+        </button>
+        <div class="modal-header">
+          <div class="modal-icon">\n<i class="fas fa-file-alt">\n</i>\n</div>
+          <h2 id="viewDocTitle">Document</h2>
+          <p id="viewDocMeta">Loading...</p>
+        </div>
+        <div style="padding: 0 0 20px">
+          <div class="form-group">
+            <label>Description</label>
+            <p
+              id="viewDocDesc"
+              style="font-size: 14px; color: var(--text-mid); margin-top: 6px"
+            >
+              \n
+            </p>
+          </div>
+          <div class="form-group">
+            <label>Content</label>
+            <div class="doc-view-content" id="viewDocContent">\n</div>
+          </div>
+          <div
+            class="form-group"
+            id="viewDocSharedSection"
+            style="display: none"
+          >
+            <label>Shared With</label>
+            <div class="doc-shared-list" id="viewDocShared">\n</div>
+          </div>
+          <div
+            style="display: flex; gap: 10px; margin-top: 16px; flex-wrap: wrap"
+          >
+            <button
+              class="btn btn-primary btn-sm"
+              id="viewDocEditBtn"
+              onclick="editDocFromView()"
+            >
+              <i class="fas fa-edit">\n</i> Edit
+            </button>
+            <button
+              class="btn btn-sm doc-btn share-btn"
+              onclick="shareFromView()"
+            >
+              <i class="fas fa-share-alt">\n</i> Share
+            </button>
+            <button
+              class="btn btn-sm doc-btn delete-btn"
+              onclick="deleteFromView()"
+            >
+              <i class="fas fa-trash">\n</i> Delete
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Share Document Modal -->
+    <div class="modal" id="docShareModal">
+      <div class="modal-overlay" onclick="closeModal('docShareModal')">\n</div>
+      <div class="modal-content">
+        <button class="modal-close" onclick="closeModal('docShareModal')">
+          \n<i class="fas fa-times">\n</i>\n
+        </button>
+        <div class="modal-header">
+          <div class="modal-icon">\n<i class="fas fa-share-alt">\n</i>\n</div>
+          <h2>Share Document</h2>
+          <p id="shareDocName">Sharing...</p>
+        </div>
+        <form class="modal-form" onsubmit="confirmShare(event)">
+          <input type="hidden" id="shareDocId" value="" />
+          <div class="form-group">
+            <label for="shareEmail">Share with (Email)</label>
+            <input
+              type="email"
+              id="shareEmail"
+              required
+              placeholder="peer@university.edu"
+            />
+          </div>
+          <div class="form-group">
+            <label>Already shared with:</label>
+            <div class="doc-shared-list" id="shareDocCurrentList">
+              \n<span style="color: var(--text-muted); font-size: 13px"
+                >No one yet</span
+              >\n
+            </div>
+          </div>
+          <button type="submit" class="btn btn-primary btn-block">
+            <i class="fas fa-paper-plane">\n</i> Share
+          </button>
+        </form>
+      </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div class="toast-container" id="toastContainer">\n</div>
+
+    <script src="app.js">
+      \n
+    </script>
+  </body>
+</html>
